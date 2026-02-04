@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just For You ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      min-height: 80vh;
+      padding: 25px;
+      border-radius: 22px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 14px;
+      margin: 8px 0;
+      border-radius: 14px;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    .emoji {
+      font-size: 42px;
+      margin-top: 18px;
+      min-height: 60px;
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_1b9c3a8b9c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box" id="quiz"></div>
+
+<script>
+let q = 0;
+let musicStarted = false;
+
+const HEART = "&#10084;&#65039;";   // ❤️
+const ANGRY = "&#128544;";          // 😠
+const SAD   = "&#128549;";          // 🥺
+
+const questions = [
+  {
+    q: "Which movie did we watch for the first time together?",
+    options: ["Stree 2", "Sikandar", "Jatt"],
+    answer: 0
+  },
+  {
+    q: "When I get angry with you, what do I need to calm down?",
+    options: ["Kisses", "Sweets", "Love"],
+    answer: 1
+  },
+  {
+    q: "Where was our very first coffee date?",
+    options: ["Inside Kipps Market", "Hebbe", "Near College"],
+    answer: 1
+  },
+  {
+    q: "What do we always do when we meet?",
+    options: ["Love", "Eat", "Fight"],
+    answer: 2,
+    special: true
+  }
+];
+
+function startMusic() {
+  if (!musicStarted) {
+    document.getElementById("music").play();
+    musicStarted = true;
+  }
+}
+
+function loadQuestion() {
+  let html = `<h3>${questions[q].q}</h3>`;
+  questions[q].options.forEach((opt, i) => {
+    html += `<button onclick="check(${i}); startMusic();">${opt}</button>`;
+  });
+  html += `<div class="emoji" id="emoji"></div>`;
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function check(i) {
+  const emoji = document.getElementById("emoji");
+
+  if (q < 3) {
+    if (i === questions[q].answer) {
+      emoji.innerHTML = HEART;
+      setTimeout(() => { q++; loadQuestion(); }, 1200);
+    } else {
+      emoji.innerHTML = ANGRY;
+    }
+  } else {
+    if (i === questions[q].answer) {
+      emoji.innerHTML = `${ANGRY}<br><span style="font-size:16px">Then you should change this thing</span>`;
+    } else {
+      emoji.innerHTML = `${SAD}<br><span style="font-size:16px">But the correct answer is <b>Fight</b></span>`;
+    }
+    setTimeout(showValentine, 1800);
+  }
+}
+
+function showValentine() {
+  document.getElementById("quiz").innerHTML = `
+    <h3>Will you be my Valentine?</h3>
+    <button onclick="yes()">YES ❤️</button>
+    <button id="noBtn" onmouseover="runAway()">NO 🙃</button>
+  `;
+}
+
+function runAway() {
+  const btn = document.getElementById("noBtn");
+  const box = document.querySelector(".box");
+  btn.style.left = Math.random() * (box.offsetWidth - 100) + "px";
+  btn.style.top = Math.random() * (box.offsetHeight - 50) + "px";
+}
+
+function yes() {
+  document.getElementById("quiz").innerHTML =
+    "<h2>I love you battuu 😘❤️</h2>";
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
